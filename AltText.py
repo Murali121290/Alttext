@@ -354,7 +354,8 @@ def add_cache_headers(response):
 
 @app.after_request
 def set_security_headers(response):
-    response.headers['X-Frame-Options'] = 'DENY'
+    # SAMEORIGIN (not DENY) so the Billing page can embed /billing/app/ in an iframe.
+    response.headers['X-Frame-Options'] = 'SAMEORIGIN'
     response.headers['X-Content-Type-Options'] = 'nosniff'
     response.headers['X-XSS-Protection'] = '1; mode=block'
     response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
@@ -834,6 +835,48 @@ def api_art_proof_download_excel():
     if os.path.exists(target_file):
         return send_file(os.path.realpath(target_file), as_attachment=True)
     return jsonify({"error": "Completed Excel file not found. Run processing first."}), 404
+
+# ---------------- BILLING & PLANNING ----------------
+# Backend: billing/routes.py (Blueprint at /billing/api, login required).
+# Frontend: React app in billing/frontend, built into static/billing (npm run build).
+import billing as billing_module
+
+app.register_blueprint(billing_module.bp)
+limiter.exempt(billing_module.bp)
+try:
+    billing_module.init_db()
+except Exception as e:
+    logger.error(f"Billing DB init failed: {e}")
+
+BILLING_DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "billing")
+
+
+@app.route("/billing", methods=["GET"])
+@limiter.exempt
+@login_required
+def billing_page():
+    view = "reports" if request.args.get("view") == "reports" else "planning"
+    title = "Billing Reports" if view == "reports" else "Planning"
+    return render_template("billing.html", title=title, active_page="billing",
+                           billing_view=view)
+
+
+@app.route("/billing/app/", defaults={"path": ""})
+@app.route("/billing/app/<path:path>")
+@limiter.exempt
+@login_required
+def billing_app(path):
+    from flask import send_from_directory
+    if path and os.path.isfile(os.path.join(BILLING_DIST, path)):
+        return send_from_directory(BILLING_DIST, path)
+    if not os.path.isfile(os.path.join(BILLING_DIST, "index.html")):
+        return "Billing frontend not built. Run: cd billing/frontend && npm install && npm run build", 503
+    # Never cache the page itself, so a rebuild shows up without Ctrl+F5
+    # (the JS/CSS files have hashed names, so they can stay cached).
+    resp = send_from_directory(BILLING_DIST, "index.html")
+    resp.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    return resp
+
 
 @app.route("/batches", methods=["GET"])
 @login_required

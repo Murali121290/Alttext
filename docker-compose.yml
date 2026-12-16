@@ -2,6 +2,9 @@ services:
   web:
     build: .
     container_name: alttext_app
+    env_file: .env  # includes Billing & Planning settings (FX_*, INVOICE_*, GST_*, BILLING_DATABASE_URL)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # lets billing reach cms_db (port 5433) on the host, also on Linux
     ports:
       - "5001:5000"
     volumes:

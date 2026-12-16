@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block main_class %}p-0{% endblock %}
+
+{% block content %}
+{# Cache-bust the iframe: the page itself is also sent with no-cache #}
+<!-- Billing & Planning: React app (billing/frontend) served at /billing/app/ -->
+<iframe src="{{ url_for('billing_app', view=billing_view) }}" title="Billing &amp; Planning"
+    class="block w-full border-0" style="height: calc(100vh - 4rem);"></iframe>
+{% endblock %}
