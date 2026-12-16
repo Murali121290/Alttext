@@ -130,7 +130,11 @@ export default function JobForm({ clients, onAddJob, onUpdateJob, editingJob, on
     if (!jobId.trim() || !selectedClient || !dispatchDate) return;
 
     const job = {
-      id: editingJob ? editingJob.id : crypto.randomUUID(),
+      id: editingJob
+        ? editingJob.id
+        : (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+            ? crypto.randomUUID()
+            : `job_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`),
       jobId: jobId.trim(),
       clientId: selectedClient.id,
       clientName: selectedClient.name,
