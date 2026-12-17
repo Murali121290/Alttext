@@ -26,3 +26,6 @@ postgres_data/
 
 # Logs
 *.log
+
+# Billing frontend sources (built output lives in static/billing)
+billing/frontend/node_modules

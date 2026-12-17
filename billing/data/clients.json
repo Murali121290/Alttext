@@ -1,0 +1,299 @@
+[
+  {
+    "id": "hk",
+    "name": "HK",
+    "currency": "USD",
+    "symbol": "$",
+    "model": "complexity",
+    "rates": {
+      "manual": {
+        "simple": 3.5,
+        "medium": 4.5,
+        "complex": 6
+      },
+      "ai": {
+        "simple": 3.5,
+        "medium": 4.5,
+        "complex": 6
+      }
+    },
+    "notes": "Short: $3.00 | Long: Simple $3.50, Moderate $4.50, Complex $6.00",
+    "extras": []
+  },
+  {
+    "id": "gw",
+    "name": "GW",
+    "currency": "USD",
+    "symbol": "$",
+    "model": "complexity",
+    "rates": {
+      "manual": {
+        "simple": 2.25,
+        "medium": 3.5,
+        "complex": 4.75
+      },
+      "ai": {
+        "simple": 2.25,
+        "medium": 3.5,
+        "complex": 4.75
+      }
+    },
+    "notes": "Short: $1.50 | Long: Simple $2.25, Moderate $3.50, Complex $4.75",
+    "extras": []
+  },
+  {
+    "id": "fa_davis",
+    "name": "FA Davis",
+    "currency": "USD",
+    "symbol": "$",
+    "model": "complexity",
+    "rates": {
+      "manual": {
+        "simple": 2,
+        "medium": 3.5,
+        "complex": 5
+      },
+      "ai": {
+        "simple": 2,
+        "medium": 3.5,
+        "complex": 5
+      }
+    },
+    "notes": "Long: Simple $2.00, Moderate $3.50, Complex $5.00",
+    "extras": []
+  },
+  {
+    "id": "aspen",
+    "name": "Aspen",
+    "currency": "USD",
+    "symbol": "$",
+    "model": "complexity",
+    "rates": {
+      "manual": {
+        "simple": 3,
+        "medium": 4.2,
+        "complex": 6
+      },
+      "ai": {
+        "simple": 3,
+        "medium": 4.2,
+        "complex": 6
+      }
+    },
+    "notes": "Basic $1.50, Very Simple $2.20 | Simple $3.00, Medium $4.20, Complex $6.00 per image",
+    "extras": []
+  },
+  {
+    "id": "bep",
+    "name": "BEP",
+    "currency": "USD",
+    "symbol": "$",
+    "model": "complexity",
+    "rates": {
+      "manual": {
+        "simple": 2,
+        "medium": 3.5,
+        "complex": 5
+      },
+      "ai": {
+        "simple": 2,
+        "medium": 3.5,
+        "complex": 5
+      }
+    },
+    "notes": "Short alt text: $1.50 | Long: Simple $2.00, Moderate $3.50, Complex $5.00",
+    "extras": []
+  },
+  {
+    "id": "archtype",
+    "name": "Archtype / Artech",
+    "currency": "USD",
+    "symbol": "$",
+    "model": "writing_nature",
+    "rates": {
+      "manual": {
+        "simple": 2.5,
+        "medium": 2.5,
+        "complex": 2.5
+      },
+      "ai": {
+        "simple": 0.75,
+        "medium": 0.75,
+        "complex": 0.75
+      }
+    },
+    "notes": "AI: $0.75 per image | Writer (Manual): $2.50 per image",
+    "extras": []
+  },
+  {
+    "id": "jbl_ati",
+    "name": "JBL / ATI",
+    "currency": "USD",
+    "symbol": "$",
+    "model": "flat",
+    "rates": {
+      "manual": {
+        "simple": 3,
+        "medium": 3,
+        "complex": 3
+      },
+      "ai": {
+        "simple": 3,
+        "medium": 3,
+        "complex": 3
+      }
+    },
+    "notes": "Alt-Text Writing: $3.00 per image",
+    "extras": []
+  },
+  {
+    "id": "putman",
+    "name": "Putman / Putman Book Services",
+    "currency": "USD",
+    "symbol": "$",
+    "model": "flat",
+    "rates": {
+      "manual": {
+        "simple": 3.5,
+        "medium": 3.5,
+        "complex": 3.5
+      },
+      "ai": {
+        "simple": 3.5,
+        "medium": 3.5,
+        "complex": 3.5
+      }
+    },
+    "notes": "Alt-Text Writing: $3.50 per alt text description",
+    "extras": []
+  },
+  {
+    "id": "pelagic",
+    "name": "Pelagic",
+    "currency": "GBP",
+    "symbol": "£",
+    "model": "flat",
+    "rates": {
+      "manual": {
+        "simple": 1.1,
+        "medium": 1.1,
+        "complex": 1.1
+      },
+      "ai": {
+        "simple": 1.1,
+        "medium": 1.1,
+        "complex": 1.1
+      }
+    },
+    "notes": "Flat rate: 1.10 GBP",
+    "extras": []
+  },
+  {
+    "id": "boydell",
+    "name": "Boydell",
+    "currency": "USD",
+    "symbol": "$",
+    "model": "writing_nature",
+    "rates": {
+      "manual": {
+        "simple": 1.5,
+        "medium": 1.5,
+        "complex": 1.5
+      },
+      "ai": {
+        "simple": 1.5,
+        "medium": 1.5,
+        "complex": 1.5
+      }
+    },
+    "notes": "AI: $1.50",
+    "extras": []
+  },
+  {
+    "id": "springer",
+    "name": "Springer",
+    "currency": "USD",
+    "symbol": "$",
+    "model": "service",
+    "rates": {
+      "manual": {
+        "simple": 2.5,
+        "medium": 2.5,
+        "complex": 2.5
+      },
+      "ai": {
+        "simple": 2.5,
+        "medium": 2.5,
+        "complex": 2.5
+      }
+    },
+    "extras": [
+      {
+        "id": "analysis",
+        "name": "Alt Text Analysis",
+        "amount": 1.25,
+        "per": "project"
+      },
+      {
+        "id": "insertion",
+        "name": "Alt Text Insertion",
+        "amount": 0.25,
+        "per": "image"
+      }
+    ],
+    "notes": "Analysis: $1.25/project | Writing (short): $2.50 | Insertion: $0.25/image"
+  },
+  {
+    "id": "equation_book",
+    "name": "Equation Book",
+    "currency": "USD",
+    "symbol": "$",
+    "model": "flat",
+    "rates": {
+      "manual": {
+        "simple": 1.75,
+        "medium": 1.75,
+        "complex": 1.75
+      },
+      "ai": {
+        "simple": 1.75,
+        "medium": 1.75,
+        "complex": 1.75
+      }
+    },
+    "notes": "Flat rate: $1.75 USD",
+    "extras": []
+  },
+  {
+    "id": "sample",
+    "name": "sample",
+    "currency": "INR",
+    "symbol": "₹",
+    "model": "complexity",
+    "rates": {
+      "manual": {
+        "simple": 3.0,
+        "medium": 3.5,
+        "complex": 4.0
+      },
+      "ai": {
+        "simple": 0.0,
+        "medium": 0.0,
+        "complex": 0.0
+      }
+    },
+    "notes": "",
+    "extras": [
+      {
+        "id": "extra_complex",
+        "name": "extra complex",
+        "amount": 23.0,
+        "per": "image"
+      }
+    ],
+    "gstType": "domestic",
+    "gstin": "",
+    "stateCode": "",
+    "address": ""
+  }
+]

@@ -11,3 +11,5 @@ logs/
 .DS_Store
 *.log
 postgres_data
+# Billing frontend
+billing/frontend/node_modules/
