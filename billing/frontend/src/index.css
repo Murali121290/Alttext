@@ -1020,3 +1020,5 @@ thead .sticky-actions { background: #f8fafc; }
 .seg-tabs button.active { background: #fff; color: #b45309; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12); }
 .topbar .header-actions { display: flex; gap: 8px; }
 @media (max-width: 900px) { .seg-tabs { order: 3; width: 100%; } .seg-tabs button { flex: 1; justify-content: center; } }
+
+.service-tabs { margin-bottom: 16px; }

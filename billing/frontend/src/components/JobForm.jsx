@@ -7,7 +7,7 @@ import { symbolFor } from '../utils/currency';
 const today = () => new Date().toISOString().slice(0, 10);
 const str = (n) => (n ? String(n) : '');
 
-export default function JobForm({ clients, onAddJob, onUpdateJob, editingJob, onCancelEdit }) {
+export default function JobForm({ clients, service = 'alttext', onAddJob, onUpdateJob, editingJob, onCancelEdit }) {
   const [clientId, setClientId] = useState(clients[0]?.id || '');
   const [jobId, setJobId] = useState('');
   const [receivedDate, setReceivedDate] = useState(
@@ -25,8 +25,9 @@ export default function JobForm({ clients, onAddJob, onUpdateJob, editingJob, on
   const toggleExtra = (id, on) =>
     setSelectedExtras((prev) => (on ? [...prev, id] : prev.filter((x) => x !== id)));
   const { manual: isManual, ai: isAi } = natureFlags(writingNature);
-  const setManual = (v) => setWritingNature(natureFrom(v, isAi));
-  const setAi = (v) => setWritingNature(natureFrom(isManual, v));
+  // Manual and AI Generated are mutually exclusive: choosing one flips the other.
+  const setManual = (v) => setWritingNature(natureFrom(v, !v));
+  const setAi = (v) => setWritingNature(natureFrom(!v, v));
 
   useEffect(() => {
     if (!editingJob) return;
@@ -196,7 +197,7 @@ export default function JobForm({ clients, onAddJob, onUpdateJob, editingJob, on
       <div className="card-title">
         <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <Calculator size={18} color="#d97706" />
-          {editingJob ? `Editing Job: ${editingJob.jobId}` : 'New Alt-Text Job Entry'}
+          {editingJob ? `Editing Job: ${editingJob.jobId}` : service === 'index' ? 'New Index Job Entry' : 'New Alt-Text Job Entry'}
         </span>
         {selectedClient?.notes && (
           <span className="badge">{selectedClient.notes}</span>
