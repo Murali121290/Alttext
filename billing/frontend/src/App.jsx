@@ -159,7 +159,7 @@ export default function App() {
         <div className="brand">
           <span className="brand-icon" aria-hidden="true"><Receipt size={20} /></span>
           <div>
-            <h1>Billing &amp; Planning</h1>
+            <h1>Billing &amp; Planning · {service === 'index' ? 'Index' : 'Alt Text'}</h1>
             <p>Plan jobs, calculate billing and track clients.</p>
           </div>
         </div>
@@ -193,7 +193,9 @@ export default function App() {
         </div>
       </header>
 
-      <nav className="seg-tabs service-tabs">
+      {/* Inside the main site the sidebar's Billing & Planning dropdown picks Alt Text / Index,
+          so these tabs only show when the app is opened on its own. */}
+      {window.self === window.top && <nav className="seg-tabs service-tabs">
         <button type="button" className={service === 'alttext' ? 'active' : ''} onClick={() => switchService('alttext')}>
           <Image size={15} />
           Alt Text
@@ -202,7 +204,7 @@ export default function App() {
           <ListOrdered size={15} />
           Index
         </button>
-      </nav>
+      </nav>}
 
       {service === 'index' ? (
         view === 'reports' ? (

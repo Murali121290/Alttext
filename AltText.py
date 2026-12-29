@@ -856,9 +856,11 @@ BILLING_DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static"
 @login_required
 def billing_page():
     view = "reports" if request.args.get("view") == "reports" else "planning"
-    title = "Billing Reports" if view == "reports" else "Planning"
+    service = "index" if request.args.get("service") == "index" else "alttext"
+    title = ("Index" if service == "index" else "Alt Text") + " · " + (
+        "Billing Reports" if view == "reports" else "Planning")
     return render_template("billing.html", title=title, active_page="billing",
-                           billing_view=view)
+                           billing_view=view, billing_service=service)
 
 
 @app.route("/billing/app/", defaults={"path": ""})

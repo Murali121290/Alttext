@@ -147,12 +147,49 @@
                     <span>Markup Tool</span>
                 </a>
 
-                <a href="{{ url_for('billing_page') }}"
-                    class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 {{ 'bg-gradient-to-r from-amber-500/20 to-orange-500/10 text-amber-600 shadow-lg shadow-amber-500/5' if active_page == 'billing' else 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
-                    <i data-lucide="receipt"
-                        class="h-5 w-5 {{ 'text-amber-600' if active_page == 'billing' else 'text-slate-600' }}"></i>
-                    <span>Billing &amp; Planning</span>
-                </a>
+                {# Billing & Planning: dropdown with Alt Text and Index #}
+                <style>
+                    .nav-dd > summary { list-style: none; }
+                    .nav-dd > summary::-webkit-details-marker { display: none; }
+                    .nav-dd > summary { user-select: none; }
+                    .nav-dd .dd-chev { transition: transform .25s ease; }
+                    .nav-dd[open] .dd-chev { transform: rotate(180deg); }
+                    /* Closed on a billing page: small chip shows which one is open */
+                    .nav-dd .dd-chip { font-size: .68rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #fff; color: #b45309; border: 1px solid #fde4c4; white-space: nowrap; transition: opacity .2s; }
+                    .nav-dd[open] .dd-chip { opacity: 0; width: 0; padding: 0; border: 0; overflow: hidden; }
+                    .nav-dd .dd-sub { margin: 6px 0 4px; padding: 6px; background: #fffaf3; border: 1px solid #fde4c4; border-radius: 14px; display: flex; flex-direction: column; gap: 2px; }
+                    .nav-dd[open] .dd-sub { animation: ddOpen .22s ease-out; transform-origin: top; }
+                    @keyframes ddOpen { from { opacity: 0; transform: translateY(-6px) scaleY(.96); } to { opacity: 1; transform: none; } }
+                    .nav-dd .dd-item { position: relative; }
+                    .nav-dd .dd-item.on::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: #f59e0b; }
+                    .nav-dd .dd-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; font-size: .85rem; font-weight: 500; color: #475569; transition: background .15s, color .15s; }
+                    .nav-dd .dd-item:hover { background: #fff; color: #0f172a; }
+                    .nav-dd .dd-item.on { background: #fff; color: #b45309; font-weight: 600; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); }
+                    .nav-dd .dd-item svg, .nav-dd .dd-item i { width: 16px; height: 16px; }
+                </style>
+                {# Closed by default; click to open. #}
+                <details class="nav-dd">
+                    <summary
+                        class="cursor-pointer flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 {{ 'bg-gradient-to-r from-amber-500/20 to-orange-500/10 text-amber-600 shadow-lg shadow-amber-500/5' if active_page == 'billing' else 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
+                        <i data-lucide="receipt"
+                            class="h-5 w-5 {{ 'text-amber-600' if active_page == 'billing' else 'text-slate-600' }}"></i>
+                        <span>Billing &amp; Planning</span>
+                        {% if active_page == 'billing' %}
+                        <span class="dd-chip ml-auto">{{ 'Index' if billing_service == 'index' else 'Alt Text' }}</span>
+                        {% endif %}
+                        <i data-lucide="chevron-down"
+                            class="dd-chev {{ '' if active_page == 'billing' else 'ml-auto' }} h-4 w-4 {{ 'text-amber-600' if active_page == 'billing' else 'text-slate-500' }}"></i>
+                    </summary>
+                    <div class="dd-sub">
+                        {% for svc, label, icon in [('alttext', 'Alt Text', 'image'), ('index', 'Index', 'list-ordered')] %}
+                        {% set on = active_page == 'billing' and billing_service == svc %}
+                        <a href="{{ url_for('billing_page', service=svc) }}" class="dd-item {{ 'on' if on }}">
+                            <i data-lucide="{{ icon }}"></i>
+                            <span>{{ label }}</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </details>
 
                 <a href="#"
                     class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 text-slate-500 hover:bg-slate-100 hover:text-slate-900 opacity-50 cursor-not-allowed">
